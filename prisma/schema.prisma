@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Case {
+  enteredDateTime           DateTime  @default(now())
+  enteredBy                 String
+  guid                      String    @id @default(uuid()) @db.Uuid
+  courtCaseNumber           String
+  defendantName             String
+  defendantDob              DateTime?
+  leaNumber                 String?
+  agent                     String?
+  agency                    String?
+  incidentDate              DateTime?
+  arrestDate                DateTime?
+  incidentLocation          String?
+  primaryCharge             String
+  felonyWarrant             Boolean
+  familyViolence            Boolean
+  assignedOpener            String?
+  codefendant               String[]
+  division                  String?
+  tier                      Int?
+  tierReason                String?
+  pdm                       Boolean   @default(false)
+  pdmReason                 String?
+  noPdmReason               String?
+  pdmAttorney               String?
+  fourZeroThree             Boolean   @default(false)
+  fourZeroThreeCaseNumbers  String?
+  districtCourtNumber       String?
+  daNumber                  String?
+  fourZeroThreeAttorney     String?
+  courseOfAction            String?
+  diversion                 String?
+  diversionReason           String?
+  federalCharges            String?
+  notes                     String?
+  pvHold                    Boolean   @default(false)
+  firearm                   Boolean   @default(false)
+  reviewedBy                String?
+  weekend                   Boolean   @default(false)
+}
+
+model Test {
+  id Int @id @default(autoincrement())
+}
