@@ -12,5 +12,16 @@ services:
         ports:
             - '8888:5432'
 
-volumes:
-    postgres:
+    backend:
+        build: ./backend
+        ports: 
+            - "3000:3000"
+        environment:
+            - DATABASE_URL="postgres://user:password@localhost:8888/bridgeDB"
+    
+    frontend:
+        build: ./frontend
+        ports:
+            - "3000:80"
+        depends_on:
+            - backend
