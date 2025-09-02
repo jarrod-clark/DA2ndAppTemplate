@@ -1,6 +1,6 @@
 services:
 
-    db:
+    postgres:
         image: postgres:latest
         restart: always
         environment:
