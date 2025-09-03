@@ -13,7 +13,7 @@ services:
 
   backend:
     build: 
-      context: https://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@github.com/jarrod-clark/BridgeApp.git#backend 
+      context: ./backend 
     ports:
       - "3000:3000"
     environment:
@@ -23,7 +23,7 @@ services:
 
   frontend:
     build:
-      context: https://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@github.com/jarrod-clark/BridgeApp.git#frontend
+      context: ./frontend
     ports:
       - "3001:80"
     depends_on:
