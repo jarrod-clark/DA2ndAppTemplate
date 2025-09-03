@@ -1,32 +1,32 @@
 version: '3'
 services:
-    postgres:
-        image: postgres:latest
-        restart: always
-        environment:
-            - POSTGRES_USER=user
-            - POSTGRES_PASSWORD=password
-            - POSTGRES_DB=bridgeDB
-        volumes:
-            - pgdata: /var/lib/docker/volumes
-        ports:
-            - '5432:5432'
+  postgres:
+    image: postgres:latest
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=bridgeDB
+    volumes:
+      - postgres:/var/lib/postgresql/data  # Mount point inside container
+    ports:
+      - '8888:5432'
 
-    backend:
-        build: ./backend
-        ports: 
-            - "3000:3000"
-        environment:
-            - DATABASE_URL="postgres://user:password@postgres:5432/bridgeDB"
-        depends_on:
-            - postgres
-    
-    frontend:
-        build: ./frontend
-        ports:
-            - "3001:80"
-        depends_on:
-            - backend
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL="postgres://user:password@postgres:5432/bridgeDB"
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
 
 volumes:
-    pgdata:
+  postgres:  # Define the named volume
