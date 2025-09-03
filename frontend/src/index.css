@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Nunito Sans';
-  src: url('C:\Users\jarrod.clark\Desktop\BridgeApp\BridgeApp\frontend\public\fonts\NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
+  src: url('/fonts/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
