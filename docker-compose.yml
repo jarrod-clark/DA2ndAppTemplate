@@ -1,5 +1,5 @@
+version: '3'
 services:
-
     postgres:
         image: postgres:latest
         restart: always
@@ -8,7 +8,7 @@ services:
             - POSTGRES_PASSWORD=password
             - POSTGRES_DB=bridgeDB
         volumes:
-            - postgres:
+            - postgres: /var/lib/postgresql/data
         ports:
             - '8888:5432'
 
@@ -17,11 +17,16 @@ services:
         ports: 
             - "3000:3000"
         environment:
-            - DATABASE_URL="postgres://user:password@localhost:8888/bridgeDB"
+            - DATABASE_URL="postgres://user:password@postgres:5432/bridgeDB"
+        depends_on:
+            - postgres
     
     frontend:
         build: ./frontend
         ports:
-            - "3000:80"
+            - "3001:80"
         depends_on:
             - backend
+
+volumes:
+    postgres:
