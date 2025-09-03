@@ -12,7 +12,8 @@ services:
       - '8888:5432'
 
   backend:
-    build: ./backend
+    build: 
+      context: https://github.com/jarrod-clark/BridgeApp.git#backend 
     ports:
       - "3000:3000"
     environment:
@@ -21,7 +22,8 @@ services:
       - postgres
 
   frontend:
-    build: ./frontend
+    build:
+      context: https://github.com/jarrod-clark/BridgeApp.git#frontend
     ports:
       - "3001:80"
     depends_on:
