@@ -17,6 +17,7 @@ services:
       context: ./backend 
     ports:
       - "3000:3000"
+    env_file: .env
     environment:
       - DATABASE_URL="postgres://user:password@postgres:5432/bridgeDB"
     depends_on:
