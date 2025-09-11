@@ -11,17 +11,28 @@ services:
       - postgres:/var/lib/postgresql/data  # Mount point inside container
     ports:
       - '8888:5432'
+    healthcheck:
+      test: ['CMD', "pg_isready", "-U", "user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
-    build: 
-      context: ./backend 
+    build:
+      context: ./backend
     ports:
       - "3000:3000"
     env_file: .env
     environment:
       - DATABASE_URL="postgres://user:password@postgres:5432/bridgeDB"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   frontend:
     build:
