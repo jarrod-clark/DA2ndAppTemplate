@@ -14,15 +14,16 @@ async function bootstrap() {
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
-  
+
+  const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3001'
   app.enableCors({
-    origin: 'http://frontend:80',
+    origin: corsOrigin.split(','),
     methods: 'GET, POST, PUT, DELETE, OPTIONS',
     allowedHeaders: 'Content-Type, Authorization',
     credentials: true,
     maxAge: 3600
   })
 
-  await app.listen(3000);
+  await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
