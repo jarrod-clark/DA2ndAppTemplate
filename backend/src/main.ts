@@ -14,9 +14,10 @@ async function bootstrap() {
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
-  
+
+  const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3001'
   app.enableCors({
-    origin: 'http://localhost:3001',
+    origin: corsOrigin.split(','),
     methods: 'GET, POST, PUT, DELETE, OPTIONS',
     allowedHeaders: 'Content-Type, Authorization',
     credentials: true,
