@@ -30,7 +30,7 @@ const Navbar = () => {
                             <a
                                 id="new_case_link"
                                 className="nav-link active"
-                                href=""
+                                //href=""
                                 // onClick="loadPage('new_case'); return false"
                             >
                                 New Case
@@ -40,7 +40,7 @@ const Navbar = () => {
                             <a
                                 id="opener_assignments_link"
                                 className="nav-link"
-                                href=""
+                                //href=""
                                 // onClick="loadPage('opener_assignments'); return false"
                             >
                                 Opener Assignments
@@ -50,7 +50,7 @@ const Navbar = () => {
                             <a
                                 id="actions_attorneys_link"
                                 className="nav-link"
-                                href=""
+                                //href=""
                                 // onClick="loadPage('actions_attorneys'); return false"
                             >
                                 Actions/Attorneys
@@ -60,7 +60,7 @@ const Navbar = () => {
                             <a
                                 id="utilities_link"
                                 className="nav-link"
-                                href=""
+                                //href=""
                                 // onClick="loadPage('utilities'); return false"
                             >
                                 Utilities
