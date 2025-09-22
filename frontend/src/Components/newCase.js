@@ -35,7 +35,7 @@ const CaseForm = () => {
 
         try {
             console.log(formData);
-            await axios.post('http://backend:3000/cases', payload);
+            await axios.post(`${process.env.REACT_APP_API_URL}/cases`, payload);
             alert('Case created successfully!');
         } catch (error) {
             console.error('Error creating case:', error);
