@@ -32,10 +32,11 @@ const CaseForm = () => {
             incidentDate: formData.incidentDate ? new Date(formData.incidentDate).toISOString() : undefined,
             arrestDate: formData.arrestDate ? new Date(formData.arrestDate).toISOString() : undefined,
         }
-
+        const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
         try {
             console.log(formData);
-            await axios.post(`${process.env.REACT_APP_API_URL}/cases`, payload);
+            console.log(API_URL)
+            await axios.post(`${API_URL}/cases`, payload);
             alert('Case created successfully!');
         } catch (error) {
             console.error('Error creating case:', error);
