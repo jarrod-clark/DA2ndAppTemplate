@@ -41,7 +41,7 @@ services:
       - "3001:80"
     env_file: .env
     environment:
-      - REACT_APP_API_URL=http://backend:3000
+      - REACT_APP_API_URL=http://localhost:3000
     depends_on:
       - backend
 
