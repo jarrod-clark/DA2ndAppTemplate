@@ -1,6 +1,6 @@
 import logo from '../Assets/cropped-Logo-Alone.png'
 import { Container, Navbar, Nav } from 'react-bootstrap';
-
+import LoginButton from './loginButton';
 
 const Navigation = ( {loadPage} ) => {
     return (
@@ -60,6 +60,9 @@ const Navigation = ( {loadPage} ) => {
                         >
                             Utilities
                         </Nav.Link>
+                    </Nav>
+                    <Nav className="ms-auto">
+                        <LoginButton />
                     </Nav>
                 </Navbar.Collapse>
             </Container>
