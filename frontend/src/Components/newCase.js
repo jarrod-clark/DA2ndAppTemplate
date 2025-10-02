@@ -4,7 +4,7 @@ import axios from 'axios';
 
 
 let currentYear = new Date().getFullYear();
-
+console.log(process.env.REACT_APP_API_URL)
 const CaseForm = () => {
     const [formData, setFormData] = useState({
         enteredBy: '',
@@ -33,6 +33,7 @@ const CaseForm = () => {
             arrestDate: formData.arrestDate ? new Date(formData.arrestDate).toISOString() : undefined,
         }
         const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+        
         try {
             console.log(formData);
             console.log(API_URL)

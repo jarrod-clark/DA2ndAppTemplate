@@ -1,2 +1,6 @@
 #.env files
 .env
+
+#configs
+frontend/src/authConfig.json
+
