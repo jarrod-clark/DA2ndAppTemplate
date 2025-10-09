@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
+import { useMsal, useIsAuthenticated, useAccount } from '@azure/msal-react'
+import { loginRequest } from '../authConfig';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 import axios from 'axios';
+import { InteractionRequiredAuthError } from '@azure/msal-browser';
 
 
 let currentYear = new Date().getFullYear();
 console.log(process.env.REACT_APP_API_URL)
 const CaseForm = () => {
+    const { instance, accounts } = useMsal();
+    const isAuthenticated = useIsAuthenticated();
+    const account = useAccount(accounts[0] || null);
+    console.log(account)
     const [formData, setFormData] = useState({
         enteredBy: '',
         courtCaseNumber: `T-4-FR-${currentYear}-`,
@@ -22,27 +29,55 @@ const CaseForm = () => {
         incidentLocation: '',
         codefendant: [''],
     });
+    const [submitting, setSubmitting] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!isAuthenticated || !account) {
+            alert('Please log in to submit')
+            instance.loginRedirect(loginRequest)
+            return;
+        }
 
-        const payload = {
+        setSubmitting(true);
+
+        
+        
+        try {
+            const { accessToken } = await instance.acquireTokenSilent({
+                ...loginRequest,
+                accoun: accounts[0],
+            });
+
+            console.log(formData);
+            const payload = {
             ...formData,
             defendantDob: formData.defendantDob ? new Date(formData.defendantDob).toISOString() : undefined,
             incidentDate: formData.incidentDate ? new Date(formData.incidentDate).toISOString() : undefined,
             arrestDate: formData.arrestDate ? new Date(formData.arrestDate).toISOString() : undefined,
-        }
-        const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
-        
-        try {
-            console.log(formData);
-            console.log(API_URL)
-            await axios.post(`${API_URL}/cases`, payload);
-            alert('Case created successfully!');
+            }
+
+            const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+            console.log(API_URL);
+
+            const response = await axios.post(`${API_URL}/cases`, payload, {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            console.log('Success: ', response.data);
         } catch (error) {
             console.error('Error creating case:', error);
+            if (error instanceof InteractionRequiredAuthError) {
+                instance.acquireTokenRedirect(loginRequest);
+            } else {
+                alert('Submission failed. Check logs.')
+            }
+        } finally {
+            setSubmitting(false);
         }
-        console.log(formData)
     };
 
     const handleChange = (e) => {
@@ -50,10 +85,12 @@ const CaseForm = () => {
         setFormData({
             ...formData,
             [name]: type === 'checkbox' ? checked : value,
-
         });
     };
 
+    if (!isAuthenticated) {
+        return <div>Please log in to access the form.</div>
+    }
 
     return (
         <Form onSubmit={handleSubmit}>
