@@ -23,7 +23,7 @@ export const msalConfig = {
 
 export const loginRequest = {
     scopes: [
-        'User.Read', 
+        'User.Read',
         ...(configJson.REACT_APP_API_SCOPE ? [configJson.REACT_APP_API_SCOPE] : [])
     ],
 };
@@ -31,4 +31,4 @@ export const loginRequest = {
 console.log('Login Request:', loginRequest);
 
 export const msalInstance = new PublicClientApplication(msalConfig);
-console.log('MSAL Instance:', msalInstance); 
+console.log('MSAL Instance:', msalInstance);

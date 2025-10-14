@@ -49,6 +49,25 @@ model Case {
   weekend                   Boolean   @default(false)
 }
 
-model Test {
+model Charge {
   id Int @id @default(autoincrement())
+  statute String
+  charge String
+}
+
+model Person {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  isAdmin Boolean @default(false)
+  role String
+  bridgeRecommendations Boolean @default(false)
+  bridgeNotes Boolean @default(false)
+  declineProsecution Boolean @default(false)
+  felonyDowngrades Boolean @default(false)
+  federalCharges Boolean @default(false)
+  fourZeroThree Boolean @default(false)
+  openerReport Boolean @default(false)
+  pdm Boolean @default(false)
+  pvHold Boolean @default(false)
 }

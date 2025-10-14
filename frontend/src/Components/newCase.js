@@ -40,13 +40,12 @@ const CaseForm = () => {
         }
 
         setSubmitting(true);
-
-        
+                
         
         try {
             const { accessToken } = await instance.acquireTokenSilent({
                 ...loginRequest,
-                accoun: accounts[0],
+                account: accounts[0],
             });
 
             console.log(formData);
@@ -77,6 +76,7 @@ const CaseForm = () => {
             }
         } finally {
             setSubmitting(false);
+            console.log("submitted")
         }
     };
 
