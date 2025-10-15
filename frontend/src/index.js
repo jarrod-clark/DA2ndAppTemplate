@@ -12,7 +12,6 @@ import { msalConfig } from './authConfig';
 const msalInstance = new PublicClientApplication(msalConfig);
 
 msalInstance.initialize().then(() => {
-  // Optional: Handle redirect after login
   if (msalInstance.getAllAccounts().length > 0) {
     msalInstance.enableAccountStorageEvents();
   }
