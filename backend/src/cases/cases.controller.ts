@@ -1,18 +1,31 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpException, HttpStatus, UseGuards, Req } from '@nestjs/common';
 import { CasesService } from './cases.service';
 import { CreateCaseDto } from './dto/create-case.dto';
+import { ReadCaseDTO } from './dto/read-case.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('cases')
 export class CasesController {
   constructor(private readonly casesService: CasesService) {}
 
-  @Post()
-  async create(@Body() createCaseDto: CreateCaseDto) {
-    console.log('Controller: ')
-    console.log(createCaseDto)
+  @Post('createCase')
+  @UseGuards(AuthGuard('azure-jwt'))
+  async createCase(@Body() createCaseDto: any, @Req() req: any) {
+    console.log('Auth header:', req.headers.authorization?.substring(0, 50) + '...');
+    console.log('req.user:', req.user);
     try {
-      return await this.casesService.create(createCaseDto);
+      const user = req.user
+      const newCase = await this.casesService.create({
+          ...createCaseDto,
+          enteredBy: user.email
+      });
+
+      return {
+        statusCode: HttpStatus.CREATED,
+        message: 'Case created Successfully',
+        data: newCase,
+      }
     } catch(error) {
       console.log('hit Controller error')
       console.log(error)

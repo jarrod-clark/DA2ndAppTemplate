@@ -3,20 +3,18 @@ import { CreateCaseDto } from './dto/create-case.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { ReadCaseDTO } from './dto/read-case.dto';
+import { Case, Prisma } from '../../generated/prisma'
 
 @Injectable()
 export class CasesService {
   constructor(private readonly prisma: PrismaService) {};
 
-  async create(createCaseDto: CreateCaseDto) {
+  async create(createCaseInput: Prisma.CaseCreateInput): Promise<Case> {
     console.log('Service:')
-    console.log(createCaseDto)
+    console.log(createCaseInput)
     try {
-      
       const newCase = await this.prisma.case.create({
-        data: {
-          ...createCaseDto
-        }
+        data: createCaseInput
       });
       return { ...newCase };
     } catch (error) {

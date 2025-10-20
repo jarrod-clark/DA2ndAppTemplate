@@ -12,9 +12,7 @@ const CaseForm = () => {
     const { instance, accounts } = useMsal();
     const isAuthenticated = useIsAuthenticated();
     const account = useAccount(accounts[0] || null);
-    console.log(account)
     const [formData, setFormData] = useState({
-        enteredBy: '',
         courtCaseNumber: `T-4-FR-${currentYear}-`,
         defendantName: '',
         primaryCharge: '',
@@ -44,22 +42,26 @@ const CaseForm = () => {
         
         try {
             const { accessToken } = await instance.acquireTokenSilent({
-                ...loginRequest,
+                // ...loginRequest,
+                scopes: ['api://fab10ceb-f6dc-458f-ab9c-b14f6f221eaf/Full_Access'],
                 account: accounts[0],
             });
-
-            console.log(formData);
+            console.log('Requested scopes:', ['api://fab10ceb-f6dc-458f-ab9c-b14f6f221eaf/Full_Access']);
+            console.log('Full accessToken:', accessToken);
+            console.log('Acquired token preview:', accessToken?.substring(0, 20) + '...');
+            console.log("Account: ", account)
+            console.log("Form data: ", formData);
             const payload = {
-            ...formData,
-            defendantDob: formData.defendantDob ? new Date(formData.defendantDob).toISOString() : undefined,
-            incidentDate: formData.incidentDate ? new Date(formData.incidentDate).toISOString() : undefined,
-            arrestDate: formData.arrestDate ? new Date(formData.arrestDate).toISOString() : undefined,
+                ...formData,
+                defendantDob: formData.defendantDob ? new Date(formData.defendantDob).toISOString() : undefined,
+                incidentDate: formData.incidentDate ? new Date(formData.incidentDate).toISOString() : undefined,
+                arrestDate: formData.arrestDate ? new Date(formData.arrestDate).toISOString() : undefined,
             }
 
             const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
-            console.log(API_URL);
-
-            const response = await axios.post(`${API_URL}/cases`, payload, {
+            console.log("Api url: ", API_URL);
+            console.log("Full Payload: ", payload)
+            const response = await axios.post(`${API_URL}/cases/createCase`, payload, {
                 headers: {
                     Authorization: `Bearer ${accessToken}`,
                     'Content-Type': 'application/json',
@@ -102,18 +104,6 @@ const CaseForm = () => {
                 </header>
             </Container>
             <Container>
-                <Row>
-                    <Form.Group controlId="enteredBy">
-                        <Form.Label>Entered By</Form.Label>
-                        <Form.Control
-                            type="text"
-                            name="enteredBy"
-                            value={formData.enteredBy}
-                            onChange={handleChange}
-                            required
-                        />
-                    </Form.Group>
-                </Row>
                 <Row>
                     <Col sm={3}>
                         <Form.Group controlId="courtCaseNumber">
