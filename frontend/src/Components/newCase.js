@@ -39,14 +39,12 @@ const CaseForm = () => {
 
         setSubmitting(true);
                 
-        
         try {
             const { accessToken } = await instance.acquireTokenSilent({
                 // ...loginRequest,
                 scopes: ['api://fab10ceb-f6dc-458f-ab9c-b14f6f221eaf/Full_Access'],
                 account: accounts[0],
             });
-            console.log('Requested scopes:', ['api://fab10ceb-f6dc-458f-ab9c-b14f6f221eaf/Full_Access']);
             console.log('Full accessToken:', accessToken);
             console.log('Acquired token preview:', accessToken?.substring(0, 20) + '...');
             console.log("Account: ", account)

@@ -8,10 +8,11 @@ import { AuthGuard } from '@nestjs/passport';
 @Controller('cases')
 export class CasesController {
   constructor(private readonly casesService: CasesService) {}
-
+  
   @Post('createCase')
   @UseGuards(AuthGuard('azure-jwt'))
   async createCase(@Body() createCaseDto: any, @Req() req: any) {
+
     console.log('Auth header:', req.headers.authorization?.substring(0, 50) + '...');
     console.log('req.user:', req.user);
     try {
@@ -27,8 +28,12 @@ export class CasesController {
         data: newCase,
       }
     } catch(error) {
-      console.log('hit Controller error')
-      console.log(error)
+      console.log('Guard/Validation error:', {
+        message: error.message,
+        name: error.name,
+        status: error.status || 401,
+        stack: error.stack,
+      });
       throw new HttpException('Failed to create case.', HttpStatus.BAD_REQUEST)
     }
   }

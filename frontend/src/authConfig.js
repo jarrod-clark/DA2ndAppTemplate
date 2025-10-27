@@ -15,7 +15,6 @@ export const msalConfig = {
 
 export const loginRequest = {
     scopes: [
-        'User.Read',
         configJson.REACT_APP_API_SCOPE,
     ],
 };

@@ -19,7 +19,7 @@ async function bootstrap() {
 
   app.use((req, res, next) => {
     logger.log(`${req.method} ${req.url} from origin ${req.headers.origin} - Headers: ${JSON.stringify({
-      authorization: req.headers.authorization ? 'Present' : 'Missing',
+      authorization: req.headers.authorization ? req.headers.authorization : 'Missing',
       contentType: req.headers['content-type'],
     })}`);
     const start = Date.now();
